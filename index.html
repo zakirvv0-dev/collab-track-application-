@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Your Application - eVisa Verification</title>
+<style>
+  * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    background: #ffffff;
+    color: #222;
+    padding-bottom: 0;
+  }
+
+  /* Full-width Top Banner */
+  .top-banner {
+    width: 100%;
+    background: linear-gradient(90deg, #ffffff 0%, #f1f5f9 55%, #dbe4f0 100%);
+    border-bottom: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .rop-crest {
+    width: 46px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+  .brand-titles {
+    line-height: 1.15;
+    min-width: 0;
+  }
+  .brand-ar {
+    font-family: "Traditional Arabic", "Amiri", "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .brand-en {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    color: #1f2937;
+    text-transform: uppercase;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+  .brand-right {
+    text-align: right;
+    line-height: 1.2;
+    flex-shrink: 0;
+    padding-left: 8px;
+  }
+  .brand-right-top {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1b365d;
+    white-space: nowrap;
+  }
+  .brand-right-sub {
+    font-size: 9px;
+    font-weight: 700;
+    color: #2e4a85;
+    white-space: nowrap;
+  }
+
+  /* Full-width Navigation Bar */
+  .nav-bar {
+    width: 100%;
+    background: #3b5998;
+    color: #ffffff;
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    gap: 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .home-icon {
+    width: 13px;
+    height: 13px;
+    fill: #ffffff;
+    vertical-align: middle;
+  }
+  .nav-links span.active {
+    font-weight: 700;
+  }
+  .nav-login {
+    font-weight: 700;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  /* Main Container */
+  .main-content {
+    width: 100%;
+    padding: 12px 10px 18px;
+  }
+  h1.page-title {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  /* Form Box */
+  .form-box {
+    background: #e6e7e9;
+    border: 1px solid #d1d5db;
+    padding: 10px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 10px;
+  }
+  .input-card {
+    background: #f3f4f6;
+    border: 1px solid #d8dce2;
+    padding: 6px 8px;
+    min-width: 0;
+  }
+  label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 4px;
+  }
+  .req {
+    color: #dc2626;
+  }
+  input[type="text"], select {
+    width: 100%;
+    padding: 5px 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 11px;
+    color: #111827;
+  }
+  .captcha-wrap {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 5px;
+  }
+  .captcha-box {
+    width: 96px;
+    height: 30px;
+    background: repeating-linear-gradient(
+      -35deg,
+      #d1d5db,
+      #d1d5db 3px,
+      #9ca3af 3px,
+      #9ca3af 6px
+    );
+    border: 1px solid #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #111;
+    position: relative;
+    user-select: none;
+  }
+  .captcha-box::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 52%;
+    height: 2.5px;
+    background: #111827;
+    transform: rotate(-5deg);
+  }
+  .submit-row {
+    margin-top: 8px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+  }
+  .searching-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: #2f5597;
+    display: none;
+  }
+  .btn-clear {
+    background: #f1f5f9;
+    color: #1f2937;
+    border: 1px solid #9ca3af;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-clear:hover {
+    background: #e2e8f0;
+  }
+  .btn-search {
+    background: #2f5597;
+    color: #fff;
+    border: 1px solid #244378;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-search:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  /* Result Table */
+  .result-section {
+    margin-top: 16px;
+    display: none;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    background: #fff;
+  }
+  th {
+    background: #e9eff7;
+    color: #2f5597;
+    font-weight: 700;
+    padding: 6px 5px;
+    border: 1px solid #cbd5e1;
+    text-align: center;
+  }
+  td {
+    padding: 6px 5px;
+    border: 1px solid #cbd5e1;
+    text-align: center;
+    color: #111827;
+    vertical-align: middle;
+  }
+  .status-val {
+    font-weight: 400;
+    color: #111827;
+  }
+  .receipt-icon-btn {
+    background: transparent;
+    border: none;
+    padding: 2px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .error-box {
+    margin-top: 12px;
+    padding: 8px 10px;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    font-size: 11px;
+    font-weight: 700;
+    display: none;
+  }
+
+  /* Full-width Footer with Blue Ornate Motif matching 2nd image */
+  .footer-wrap {
+    width: 100%;
+    margin-top: 24px;
+  }
+  .footer-pattern-box {
+    width: 100%;
+    height: 24px;
+    background: #5f78c6;
+    border-top: 1.5px solid #e2e8f0;
+    border-bottom: 1.5px solid #e2e8f0;
+    overflow: hidden;
+    display: block;
+  }
+  .footer-pattern-svg {
+    width: 100%;
+    height: 24px;
+    display: block;
+  }
+  .footer-bar {
+    width: 100%;
+    min-height: 46px;
+    background: #2c4b82;
+    color: #ffffff;
+    padding: 10px 12px;
+    font-size: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-banner">
+  <div class="brand-left">
+    <svg class="rop-crest" viewBox="0 0 100 105" xmlns="http://www.w3.org/2000/svg">
+      <path d="M38 18 L42 10 L50 14 L58 10 L62 18 Z" fill="#c81e1e" stroke="#7f1d1d" stroke-width="1.5"/>
+      <rect x="37" y="18" width="26" height="4" rx="1" fill="#d97706"/>
+      <path d="M35 24 C16 32, 14 62, 32 76" fill="none" stroke="#9ca3af" stroke-width="5" stroke-dasharray="4 2"/>
+      <path d="M65 24 C84 32, 86 62, 68 76" fill="none" stroke="#9ca3af" stroke-width="5" stroke-dasharray="4 2"/>
+      <circle cx="50" cy="50" r="20" fill="#f8fafc" stroke="#6b7280" stroke-width="2"/>
+      <line x1="38" y1="38" x2="62" y2="62" stroke="#4b5563" stroke-width="2.5"/>
+      <line x1="62" y1="38" x2="38" y2="62" stroke="#4b5563" stroke-width="2.5"/>
+      <path d="M47 40 L53 40 L51 60 L49 60 Z" fill="#9ca3af"/>
+      <path d="M18 76 Q50 92 82 76 L78 86 Q50 100 22 86 Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.2"/>
+    </svg>
+    <div class="brand-titles">
+      <div class="brand-ar">شُرْطَة عُمَان السُّلْطَانِيَّة</div>
+      <div class="brand-en">ROYAL OMAN POLICE</div>
+    </div>
+  </div>
+  <div class="brand-right">
+    <div class="brand-right-top">Oman eVisa</div>
+    <div class="brand-right-sub">التأشيرة الإلكترونية العمانية</div>
+  </div>
+</div>
+
+<div class="nav-bar">
+  <div class="nav-links">
+    <svg class="home-icon" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    <span>Know your Visa Type</span>
+    <span>|</span>
+    <span class="active">Track Your Application</span>
+    <span>|</span>
+    <span>Share Your Experience</span>
+    <span>|</span>
+    <span>Contact Us</span>
+    <span>|</span>
+    <span>FAQ</span>
+  </div>
+  <div class="nav-login">Login</div>
+</div>
+
+<div class="main-content">
+  <h1 class="page-title">Track Your Application</h1>
+
+  <div class="form-box">
+    <form id="appTrackForm" autocomplete="off">
+      <div class="form-grid">
+        <div class="input-card">
+          <label for="visaAppNo">Visa Application Number <span class="req">(*)</span></label>
+          <input type="text" id="visaAppNo" value="" autocomplete="off" required>
+        </div>
+
+        <div class="input-card">
+          <label for="nationalitySel">Document's Nationality <span class="req">(*)</span></label>
+          <select id="nationalitySel" autocomplete="off" required>
+            <option value="" selected disabled></option>
+          </select>
+        </div>
+
+        <div class="input-card">
+          <label for="travelDocNo">Travel Document Number <span class="req">(*)</span></label>
+          <input type="text" id="travelDocNo" value="" autocomplete="off" required>
+        </div>
+
+        <div class="input-card">
+          <div class="captcha-wrap">
+            <div id="captchaDisplay" class="captcha-box">2255</div>
+          </div>
+          <label for="captchaField">Text Verification <span class="req">(*)</span></label>
+          <input type="text" id="captchaField" value="" autocomplete="off" required>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <span id="searchingLabel" class="searching-text">Searching...</span>
+        <button type="button" id="clearBtn" class="btn-clear">Clear</button>
+        <button type="submit" id="searchBtn" class="btn-search">Search</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="errorMsg" class="error-box">No application record found for the provided details.</div>
+
+  <div id="resultTableWrap" class="result-section">
+    <table>
+      <thead>
+        <tr>
+          <th>Visa Application Number</th>
+          <th>Travel Document Nationality</th>
+          <th>Travel Document Number</th>
+          <th>Status</th>
+          <th>Payment Receipt</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td id="resAppNo"></td>
+          <td id="resNat"></td>
+          <td id="resDocNo"></td>
+          <td id="resStatus" class="status-val">Approved</td>
+          <td>
+            <button type="button" class="receipt-icon-btn" title="Payment Receipt" aria-label="Payment Receipt">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 3H18V21L15 19L12 21L9 19L6 21V3Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+                <line x1="9" y1="8" x2="15" y2="8" stroke="#92400e" stroke-width="1.6"/>
+                <line x1="9" y1="12" x2="15" y2="12" stroke="#92400e" stroke-width="1.6"/>
+                <line x1="9" y1="16" x2="13" y2="16" stroke="#15803d" stroke-width="1.8"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="footer-wrap">
+  <div class="footer-pattern-box">
+    <svg class="footer-pattern-svg" viewBox="0 0 1200 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="omaniTrim" width="40" height="24" patternUnits="userSpaceOnUse">
+          <rect width="40" height="24" fill="#637cc7"/>
+          <rect x="0" y="0" width="40" height="2.5" fill="#e0e7ff"/>
+          <rect x="0" y="21.5" width="40" height="2.5" fill="#e0e7ff"/>
+          <polygon points="20,3 28,12 20,21 12,12" fill="#e0e7ff"/>
+          <polygon points="20,6.5 24.5,12 20,17.5 15.5,12" fill="#637cc7"/>
+          <circle cx="20" cy="12" r="2.2" fill="#ffffff"/>
+          <circle cx="5" cy="12" r="2" fill="#c7d2fe"/>
+          <circle cx="35" cy="12" r="2" fill="#c7d2fe"/>
+        </pattern>
+      </defs>
+      <rect width="1200" height="24" fill="url(#omaniTrim)"/>
+    </svg>
+  </div>
+  <div class="footer-bar">
+    <span>Copyright</span>
+    <span>|</span>
+    <span>Privacy Policy</span>
+    <span>|</span>
+    <span>Disclaimer</span>
+    <span>|</span>
+    <span>Sitemap</span>
+    <span>|</span>
+    <span>Terms and Conditions</span>
+  </div>
+</div>
+
+<script>
+  const records = [
+    { appNo: "100066321994", nat: "ETHIOPIA", docNo: "E00887670", captcha: "9095", status: "Approved" },
+    { appNo: "100067380326", nat: "ETHIOPIA", docNo: "EQ1465346", captcha: "7026", status: "Approved" },
+    { appNo: "100067380900", nat: "ETHIOPIA", docNo: "E00021788", captcha: "6690", status: "Approved" },
+    { appNo: "100066456788", nat: "ETHIOPIA", docNo: "E00268452", captcha: "5194", status: "Canceled" }
+  ];
+
+  const countries = [
+    "AFGHANISTAN", "ALBANIA", "ALGERIA", "ANDORRA", "ANGOLA", "ARGENTINA",
+    "ARMENIA", "AUSTRALIA", "AUSTRIA", "AZERBAIJAN", "BAHRAIN", "BANGLADESH",
+    "BELARUS", "BELGIUM", "BELIZE", "BENIN", "BHUTAN", "BOLIVIA", "BRAZIL",
+    "BULGARIA", "BURKINA FASO", "BURUNDI", "CAMBODIA", "CAMEROON", "CANADA",
+    "CHAD", "CHILE", "CHINA", "COLOMBIA", "COMOROS", "CONGO", "COSTA RICA",
+    "CROATIA", "CUBA", "CYPRUS", "CZECHIA", "DENMARK", "DJIBOUTI", "ECUADOR",
+    "EGYPT", "ERITREA", "ESTONIA", "ETHIOPIA", "FINLAND", "FRANCE", "GABON",
+    "GAMBIA", "GEORGIA", "GERMANY", "GHANA", "GREECE", "GUINEA", "GUYANA",
+    "HAITI", "HONDURAS", "HUNGARY", "ICELAND", "INDIA", "INDONESIA", "IRAN",
+    "IRAQ", "IRELAND", "ITALY", "JAMAICA", "JAPAN", "JORDAN", "KAZAKHSTAN",
+    "KENYA", "KUWAIT", "KYRGYZSTAN", "LATVIA", "LEBANON", "LESOTHO", "LIBERIA",
+    "LIBYA", "LITHUANIA", "LUXEMBOURG", "MADAGASCAR", "MALAWI", "MALAYSIA",
+    "MALDIVES", "MALI", "MALTA", "MAURITANIA", "MAURITIUS", "MEXICO", "MOLDOVA",
+    "MONACO", "MONGOLIA", "MONTENEGRO", "MOROCCO", "MOZAMBIQUE", "MYANMAR",
+    "NAMIBIA", "NEPAL", "NETHERLANDS", "NEW ZEALAND", "NICARAGUA", "NIGER",
+    "NIGERIA", "NORTH MACEDONIA", "NORWAY", "OMAN", "PAKISTAN", "PALESTINE",
+    "PANAMA", "PARAGUAY", "PERU", "PHILIPPINES", "POLAND", "PORTUGAL", "QATAR",
+    "ROMANIA", "RUSSIA", "RWANDA", "SAUDI ARABIA", "SENEGAL", "SERBIA",
+    "SIERRA LEONE", "SINGAPORE", "SLOVAKIA", "SLOVENIA", "SOMALIA", "SOUTH AFRICA",
+    "SOUTH KOREA", "SOUTH SUDAN", "SPAIN", "SRI LANKA", "SUDAN", "SWEDEN",
+    "SWITZERLAND", "SYRIA", "TAJIKISTAN", "TANZANIA", "THAILAND", "TOGO",
+    "TUNISIA", "TURKEY", "TURKMENISTAN", "UGANDA", "UKRAINE", "UNITED ARAB EMIRATES",
+    "UNITED KINGDOM", "UNITED STATES", "URUGUAY", "UZBEKISTAN", "VENEZUELA",
+    "VIETNAM", "YEMEN", "ZAMBIA", "ZIMBABWE"
+  ];
+
+  const natSelect = document.getElementById("nationalitySel");
+  countries.slice().sort().forEach(function(country) {
+    const opt = document.createElement("option");
+    opt.value = country;
+    opt.textContent = country;
+    natSelect.appendChild(opt);
+  });
+
+  function syncCaptchaPreview() {
+    const appInput = document.getElementById("visaAppNo").value.trim();
+    const docInput = document.getElementById("travelDocNo").value.trim().toUpperCase();
+    const captchaBox = document.getElementById("captchaDisplay");
+
+    const found = records.find(function(item) {
+      return (appInput && item.appNo === appInput) || (docInput && item.docNo === docInput);
+    });
+
+    captchaBox.textContent = found ? found.captcha : "2255";
+  }
+
+  document.getElementById("visaAppNo").addEventListener("input", syncCaptchaPreview);
+  document.getElementById("travelDocNo").addEventListener("input", syncCaptchaPreview);
+
+  window.addEventListener("pageshow", function() {
+    document.getElementById("appTrackForm").reset();
+    document.getElementById("captchaDisplay").textContent = "2255";
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", function() {
+    document.getElementById("appTrackForm").reset();
+    document.getElementById("captchaDisplay").textContent = "2255";
+    document.getElementById("resultTableWrap").style.display = "none";
+    document.getElementById("errorMsg").style.display = "none";
+    document.getElementById("searchingLabel").style.display = "none";
+  });
+
+  document.getElementById("appTrackForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const appNo = document.getElementById("visaAppNo").value.trim();
+    const nat = document.getElementById("nationalitySel").value;
+    const docNo = document.getElementById("travelDocNo").value.trim().toUpperCase();
+    const cap = document.getElementById("captchaField").value.trim();
+
+    const resultWrap = document.getElementById("resultTableWrap");
+    const errorBox = document.getElementById("errorMsg");
+    const searchingLabel = document.getElementById("searchingLabel");
+    const searchBtn = document.getElementById("searchBtn");
+
+    resultWrap.style.display = "none";
+    errorBox.style.display = "none";
+    searchingLabel.style.display = "inline";
+    searchBtn.disabled = true;
+
+    setTimeout(function() {
+      searchingLabel.style.display = "none";
+      searchBtn.disabled = false;
+
+      const matchedRecord = records.find(function(item) {
+        return (
+          item.appNo === appNo &&
+          item.nat === nat &&
+          item.docNo === docNo &&
+          item.captcha === cap
+        );
+      });
+
+      if (matchedRecord) {
+        document.getElementById("resAppNo").textContent = matchedRecord.appNo;
+        document.getElementById("resNat").textContent = matchedRecord.nat;
+        document.getElementById("resDocNo").textContent = matchedRecord.docNo;
+        document.getElementById("resStatus").textContent = matchedRecord.status;
+        resultWrap.style.display = "block";
+      } else {
+        errorBox.style.display = "block";
+      }
+    }, 1200);
+  });
+</script>
+
+</body>
+             </html>
